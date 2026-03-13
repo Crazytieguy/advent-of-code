@@ -1,4 +1,3 @@
-#![feature(array_windows)]
 use advent_2022::*;
 use itertools::Itertools;
 use nom::{branch::alt, character::complete::char, multi::many1};

@@ -1,4 +1,3 @@
-#![feature(test)]
 use std::collections::HashMap;
 
 use derive_new::new;

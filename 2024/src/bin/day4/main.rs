@@ -1,4 +1,3 @@
-#![feature(array_windows)]
 use std::borrow::Cow;
 
 use advent_2024::{BasicSolution, Solution};

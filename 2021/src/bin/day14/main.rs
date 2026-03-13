@@ -1,4 +1,3 @@
-#![feature(array_windows)]
 use std::{collections::HashMap, iter};
 
 use itertools::{iterate, Itertools};
