@@ -34,7 +34,7 @@ dependencies = [
  "fxhash",
  "itertools 0.14.0",
  "num",
- "winnow",
+ "winnow 0.7.13",
 ]
 
 [[package]]
@@ -46,7 +46,19 @@ dependencies = [
  "fxhash",
  "itertools 0.14.0",
  "num",
- "winnow",
+ "winnow 0.7.13",
+]
+
+[[package]]
+name = "advent-2026"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "arrayvec",
+ "fxhash",
+ "itertools 0.15.0",
+ "num",
+ "winnow 1.0.5",
 ]
 
 [[package]]
@@ -143,6 +155,15 @@ name = "itertools"
 version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2b192c782037fadd9cfa75548310488aabdbf3d2da73885b31bd0abd03351285"
+dependencies = [
+ "either",
+]
+
+[[package]]
+name = "itertools"
+version = "0.15.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8b4baf93f58d4425749ca49a51c50ebab072c5df6994d08fed93541c331481dc"
 dependencies = [
  "either",
 ]
@@ -368,6 +389,15 @@ name = "winnow"
 version = "0.7.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "21a0236b59786fed61e2a80582dd500fe61f18b5dca67a4a067d0bc9039339cf"
+dependencies = [
+ "memchr",
+]
+
+[[package]]
+name = "winnow"
+version = "1.0.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef"
 dependencies = [
  "memchr",
 ]
