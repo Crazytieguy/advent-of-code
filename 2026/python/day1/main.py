@@ -1,11 +1,6 @@
-import collections  # noqa: F401
-import itertools  # noqa: F401
-import math  # noqa: F401
-import re  # noqa: F401
-from dataclasses import dataclass  # noqa: F401
+import collections
+import math
 from pathlib import Path
-
-import toolz  # noqa: F401
 
 
 def part_a(input: str):
@@ -15,7 +10,7 @@ def part_a(input: str):
 
 def part_b(input: str):
     counts = collections.Counter(int(line) for line in input.splitlines())
-    return math.prod(k for k, _ in toolz.tail(3, counts.most_common()))
+    return math.prod(k for k, _ in counts.most_common()[-3:])
 
 
 SAMPLE_INPUT = """57
