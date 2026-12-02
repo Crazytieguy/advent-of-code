@@ -1,4 +1,4 @@
-use std::{borrow::Cow, iter::once};
+use std::borrow::Cow;
 
 use advent_2026::{BasicSolution, Solution};
 use itertools::Itertools;
@@ -20,41 +20,35 @@ impl BasicSolution for Day {
         Ok(input.trim())
     }
 
-    fn part_a(instructions: Cow<Self::Shared>) -> anyhow::Result<Self::Answer> {
-        Ok(once('r')
-            .chain(instructions.chars())
-            .tuple_windows::<(_, _)>()
-            .map(distance)
+    fn part_a(program: Cow<Self::Shared>) -> anyhow::Result<Self::Answer> {
+        Ok(program.chars().map(get_travel_func()).sum())
+    }
+
+    fn part_b(program: Self::Shared) -> anyhow::Result<Self::Answer> {
+        let counts = program.chars().counts();
+        let mut travel = get_travel_func();
+        Ok(COLORS
+            .chars()
+            .rev()
+            .filter_map(|color| {
+                let full_cycles = counts.get(&color)? - 1;
+                Some(travel(color) + full_cycles * COLORS.len())
+            })
             .sum())
     }
+}
 
-    fn part_b(instructions: Self::Shared) -> anyhow::Result<Self::Answer> {
-        let mut counts = instructions.chars().counts();
-        let mut cur_color = 'r';
-        let mut total = 0;
-        while let Some((&next_color, next_count)) = counts
-            .iter()
-            .max_by_key(|&(&c, _)| distance((cur_color, c)))
-        {
-            total += distance((cur_color, next_color)) + (next_count - 1) * 6;
-            cur_color = next_color;
-            counts.remove(&cur_color);
-        }
-        Ok(total)
+fn get_travel_func() -> impl FnMut(char) -> usize {
+    let mut colors = COLORS.chars().cycle();
+    move |to| {
+        colors
+            .by_ref()
+            .take_while_inclusive(|&color| to != color)
+            .count()
     }
 }
 
-const ORDER: &str = "roygbv";
-
-fn distance((from, to): (char, char)) -> usize {
-    ORDER
-        .chars()
-        .cycle()
-        .skip_while(|&c| c != from)
-        .skip(1)
-        .take_while_inclusive(|&c| c != to)
-        .count()
-}
+const COLORS: &str = "oygbvr";
 
 fn main() -> anyhow::Result<()> {
     Day::main()
